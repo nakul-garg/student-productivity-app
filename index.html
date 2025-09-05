@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Hub</title>
+    <link rel="stylesheet" href="index.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <div class="app-container">
+        <nav class="nav">
+            <div>
+              <h1 id="app-title-nav">
+                <span class="material-icons">school</span>
+                <span id="app-name-display">Study Hub</span>
+              </h1>
+              <button data-view="goals" class="nav-button" aria-label="Switch to Daily Goals">
+                  <span class="material-icons">check_circle_outline</span>
+                  <span>Daily Goals</span>
+              </button>
+              <button data-view="pomodoro" class="nav-button" aria-label="Switch to Pomodoro">
+                  <span class="material-icons">timer</span>
+                  <span>Pomodoro</span>
+              </button>
+              <button data-view="youtube" class="nav-button" aria-label="Switch to YouTube Player">
+                  <span class="material-icons">smart_display</span>
+                  <span>YouTube Player</span>
+              </button>
+              <button data-view="pdf" class="nav-button" aria-label="Switch to PDF Reader">
+                  <span class="material-icons">picture_as_pdf</span>
+                  <span>PDF Reader</span>
+              </button>
+            </div>
+            <div>
+                <button data-view="settings" class="nav-button" aria-label="Settings" title="Settings">
+                    <span class="material-icons">settings</span>
+                </button>
+            </div>
+        </nav>
+        <main class="main-content">
+            <!-- GOALS VIEW -->
+            <div id="goals-view" class="view-content content-card">
+                <h2>Daily Goals</h2>
+                <form id="add-goal-form" class="input-group">
+                    <input type="text" id="new-goal-input" placeholder="What's your main focus today?" aria-label="New goal input" />
+                    <button type="submit">Add Goal</button>
+                </form>
+                <ul id="goals-list" class="goals-list">
+                    <!-- Goals will be rendered here by JS -->
+                </ul>
+            </div>
+
+            <!-- POMODORO VIEW -->
+            <div id="pomodoro-view" class="view-content content-card">
+                <h2>Pomodoro Timer</h2>
+                <div class="timer-circle-container">
+                    <svg width="280" height="280" class="timer-svg">
+                        <circle class="timer-circle-bg" cx="140" cy="140" r="130" stroke-width="10" />
+                        <circle id="pomodoro-progress" class="timer-circle-progress" cx="140" cy="140" r="130" stroke-width="10" stroke-dasharray="816.81" stroke-dashoffset="816.81" />
+                    </svg>
+                    <div id="pomodoro-display" class="timer-display">25:00</div>
+                </div>
+                <div class="timer-controls">
+                    <button id="pomodoro-toggle" aria-label="Start or Pause timer"><span class="material-icons">play_arrow</span></button>
+                    <button id="pomodoro-reset" aria-label="Reset timer"><span class="material-icons">replay</span></button>
+                </div>
+                <p class="session-info">
+                    Current Session: <strong id="pomodoro-session-type">Work</strong> | Pomodoros Completed: <strong id="pomodoro-count">0</strong>
+                </p>
+            </div>
+
+            <!-- YOUTUBE VIEW -->
+            <div id="youtube-view" class="view-content content-card">
+                <h2>YouTube Player</h2>
+                <form id="youtube-form" class="input-group">
+                    <input id="youtube-url-input" type="text" placeholder="Paste a YouTube video URL" aria-label="YouTube URL input" />
+                    <button type="submit">Load Video</button>
+                </form>
+                <div id="youtube-video-container-wrapper">
+                  <p class="placeholder-text">Enter a YouTube URL to load a video.</p>
+                </div>
+            </div>
+
+            <!-- PDF VIEW -->
+            <div id="pdf-view" class="view-content content-card">
+                <h2>PDF Reader</h2>
+                <div class="pdf-controls">
+                    <form id="pdf-url-form" class="input-group">
+                        <input id="pdf-url-input" type="text" placeholder="Paste a PDF URL" aria-label="PDF URL input" />
+                        <button type="submit">Load from URL</button>
+                    </form>
+                    <div class="or-divider">OR</div>
+                    <button id="pdf-file-trigger" class="file-load-btn">
+                         <span class="material-icons">upload_file</span> Load from Computer
+                    </button>
+                    <input type="file" id="pdf-file-input" accept="application/pdf" style="display: none;" aria-hidden="true" />
+                </div>
+                <div id="pdf-viewer-container">
+                    <p class="placeholder-text">Load a PDF from a URL or your computer to start reading.</p>
+                </div>
+            </div>
+
+            <!-- SETTINGS VIEW -->
+            <div id="settings-view" class="view-content content-card">
+                <h2>Settings</h2>
+                <div class="setting-item">
+                    <label for="appNameInput">App Name</label>
+                    <input id="appNameInput" type="text" placeholder="Enter a new name for the app" />
+                </div>
+                <div class="setting-item">
+                    <div class="theme-switcher">
+                      <h3>Theme</h3>
+                      <div class="theme-options">
+                          <button class="theme-option" data-theme="default" style="background-color: #bb86fc;" aria-label="Switch to Purple theme"></button>
+                          <button class="theme-option" data-theme="blue" style="background-color: #2196F3;" aria-label="Switch to Blue theme"></button>
+                          <button class="theme-option" data-theme="green" style="background-color: #4CAF50;" aria-label="Switch to Green theme"></button>
+                          <button class="theme-option" data-theme="orange" style="background-color: #FF9800;" aria-label="Switch to Orange theme"></button>
+                      </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script type="module" src="index.js"></script>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>

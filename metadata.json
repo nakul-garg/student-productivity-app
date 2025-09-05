@@ -1,0 +1,5 @@
+{
+  "name": "Student Productivity App",
+  "description": "An all-in-one tracker for students with daily goals, a Pomodoro timer, a YouTube player, a PDF reader, and personalization options for themes and app name.",
+  "requestFramePermissions": []
+}
